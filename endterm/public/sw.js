@@ -79,7 +79,7 @@ self.addEventListener("fetch", (event) => {
 
   // own js / css / fonts -> precache first, then network
   if (url.origin === self.location.origin) {
-    event.respondWith(caches.match(request).then((cached) => cached || fetch(request)));
+    event.respondWith(staticCacheFirst(request));
   }
 });
 
@@ -90,6 +90,20 @@ async function pageNetworkFirst(request) {
   } catch {
     const shell = await caches.match("/index.html");
     return shell || (await caches.match("/")) || caches.match("/offline.html");
+  }
+}
+
+// own files: precache first, then network; offline and not cached -> a calm fallback
+async function staticCacheFirst(request) {
+  const cached = await caches.match(request);
+  if (cached) return cached;
+  try {
+    return await fetch(request);
+  } catch {
+    if ((request.headers.get("Accept") || "").includes("text/html")) {
+      return (await caches.match("/index.html")) || caches.match("/offline.html");
+    }
+    return new Response("", { status: 504, statusText: "Offline" });
   }
 }
 
@@ -115,10 +129,14 @@ async function apiNetworkFirst(request) {
       await saveToCache(API_CACHE, key, response.clone(), MAX_API_RESPONSES);
     }
     return response;
-  } catch (error) {
+  } catch {
     const cached = await caches.match(key);
     if (!cached) {
-      throw error; // no saved copy -> the page shows its offline state
+      // no saved copy -> a marked answer, the page shows its offline state
+      return new Response(JSON.stringify({ detail: "No connection to the server." }), {
+        status: 503,
+        headers: { "Content-Type": "application/json", "X-SW-Offline": "1" },
+      });
     }
     // mark the answer, so the page can say "you see saved data"
     const headers = new Headers(cached.headers);
@@ -136,11 +154,15 @@ async function cacheFirst(request, cacheName, maxEntries) {
   if (cached) {
     return cached;
   }
-  const response = await fetch(request);
-  if (response.ok) {
-    saveToCache(cacheName, request, response.clone(), maxEntries);
+  try {
+    const response = await fetch(request);
+    if (response.ok) {
+      saveToCache(cacheName, request, response.clone(), maxEntries);
+    }
+    return response;
+  } catch {
+    return new Response("", { status: 504, statusText: "Offline" });
   }
-  return response;
 }
 
 async function saveToCache(cacheName, key, response, maxEntries) {

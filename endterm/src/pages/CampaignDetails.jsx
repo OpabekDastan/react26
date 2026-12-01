@@ -17,7 +17,7 @@ import { FormField } from "../components/ui/FormField.jsx";
 import { PromptDialog } from "../components/ui/PromptDialog.jsx";
 import { StatCard } from "../components/ui/StatCard.jsx";
 import { daysLeftLabel, formatCompact, formatDate, formatMoney } from "../utils/format.js";
-import { fieldErrorsFromApi, validatePositiveNumber } from "../utils/validation.js";
+import { fieldErrorsFromApi, isValidId, NOT_FOUND_ERROR, validatePositiveNumber } from "../utils/validation.js";
 
 function ApplyForm({ campaign }) {
   const toast = useToast();
@@ -212,11 +212,12 @@ export default function CampaignDetails() {
   const { id } = useParams();
   const { isAuthenticated, isBlogger } = useAuth();
   const { data: campaign, loading, error, refetch, fromCache } = useFetch(
-    `campaign:${id}:${isAuthenticated ? "user" : "guest"}`,
+    isValidId(id) ? `campaign:${id}:${isAuthenticated ? "user" : "guest"}` : null,
     useCallback((signal) => campaigns.fetchCampaign(id, signal), [id]),
   );
   usePageTitle(campaign?.title || "Campaign");
 
+  if (!isValidId(id)) return <div className="page"><ErrorState error={NOT_FOUND_ERROR} /></div>;
   if (error && !campaign) return <div className="page"><ErrorState error={error} onRetry={refetch} /></div>;
   if (loading && !campaign) return <PageLoader />;
   if (!campaign) return null;

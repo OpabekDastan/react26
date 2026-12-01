@@ -6,12 +6,16 @@ import { useMeta } from "../hooks/useMeta.js";
 import { usePageTitle } from "../hooks/usePageTitle.js";
 import { useToast } from "../hooks/useToast.js";
 import { useSavedCampaigns } from "../hooks/useSavedCampaigns.js";
+import { useDashboard } from "../hooks/useDashboard.js";
+import { fetchIncomingApplications, fetchMyApplications } from "../services/collaborationsService.js";
+import { StatusBadge } from "../components/ui/StatusBadge.jsx";
+import { StatCard } from "../components/ui/StatCard.jsx";
 import * as profiles from "../services/profileService.js";
 import { invalidate } from "../services/queryCache.js";
 import { FormField } from "../components/ui/FormField.jsx";
 import { InlineError } from "../components/ui/ErrorState.jsx";
 import { Spinner } from "../components/ui/Loader.jsx";
-import { formatCompact, formatDate } from "../utils/format.js";
+import { formatCompact, formatDate, formatMoney } from "../utils/format.js";
 import { fieldErrorsFromApi, validateRequired, validateUrl } from "../utils/validation.js";
 
 function AccountCard() {
@@ -169,6 +173,71 @@ function BloggerProfileForm({ profile }) {
   );
 }
 
+const RECENT = { page: 1, pageSize: 4 };
+
+// personal activity: numbers from /dashboard + the latest applications
+function ActivityCard({ isBusiness, savedCount }) {
+  const { data } = useDashboard();
+  const recent = useFetch(
+    `applications:recent:${isBusiness ? "business" : "blogger"}`,
+    useCallback(
+      (signal) => (isBusiness ? fetchIncomingApplications(RECENT, signal) : fetchMyApplications(RECENT, signal)),
+      [isBusiness],
+    ),
+  );
+  const p = data?.personal;
+
+  return (
+    <section className="card">
+      <div className="section__head">
+        <h2>My activity</h2>
+        <Link to="/dashboard" className="link-arrow">Dashboard →</Link>
+      </div>
+      {!p ? (
+        <Spinner />
+      ) : (
+        <div className="grid grid--stats">
+          {isBusiness ? (
+            <>
+              <StatCard label="Campaigns" value={p.campaigns_total} hint={`${p.campaigns_active} active`} to="/my-campaigns" />
+              <StatCard label="Applications received" value={p.applications_total} hint={`${p.applications_pending} waiting`} to="/applications" />
+              <StatCard label="Running contracts" value={p.contracts_active} to="/contracts" />
+              <StatCard label="Spent" value={formatMoney(p.spent)} />
+            </>
+          ) : (
+            <>
+              <StatCard label="Applications sent" value={p.applications_total} hint={`${p.applications_accepted} accepted`} to="/applications" />
+              <StatCard label="Active contracts" value={p.contracts_active} to="/contracts" />
+              <StatCard label="Earned" value={formatMoney(p.earned)} />
+              <StatCard label="Posts" value={p.posts_total} hint={`${formatCompact(p.views_total)} views`} />
+            </>
+          )}
+          <StatCard label="Saved campaigns" value={savedCount} to="/saved" />
+        </div>
+      )}
+      <h3 className="activity__title">{isBusiness ? "Latest applications to my campaigns" : "My latest applications"}</h3>
+      {recent.data?.results?.length ? (
+        <ul className="activity">
+          {recent.data.results.map((item) => (
+            <li key={item.id} className="activity__row">
+              <Link to={`/campaigns/${item.campaign}`}>{item.campaign_title}</Link>
+              <span className="muted small">
+                {isBusiness ? item.blogger_name : item.company_name} · {formatDate(item.created_at)}
+              </span>
+              <span className="activity__end">
+                <span className="num">{formatMoney(item.offered_price)}</span>
+                <StatusBadge status={item.status} />
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="muted small">{recent.loading ? "Loading…" : "Nothing yet."}</p>
+      )}
+    </section>
+  );
+}
+
 export default function Profile() {
   usePageTitle("Profile");
   const { user, isBusiness, logout } = useAuth();
@@ -186,6 +255,7 @@ export default function Profile() {
         <button type="button" className="btn btn--ghost btn--sm" onClick={logout}>Log out</button>
       </header>
       <AccountCard />
+      <ActivityCard isBusiness={isBusiness} savedCount={count} />
       {loading && data === null ? (
         <Spinner />
       ) : isBusiness ? (
@@ -193,12 +263,6 @@ export default function Profile() {
       ) : (
         <BloggerProfileForm key={data?.id || "new"} profile={data} />
       )}
-      <section className="card">
-        <h2>Personal data</h2>
-        <p className="muted">
-          ♥ <Link to="/saved">{count} saved campaign{count === 1 ? "" : "s"}</Link> — stored on the server for your account.
-        </p>
-      </section>
     </div>
   );
 }

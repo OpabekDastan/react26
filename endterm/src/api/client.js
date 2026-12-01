@@ -80,7 +80,8 @@ async function refreshAccessToken() {
 
 export async function request(path, { method = "GET", params, body, signal, auth = true } = {}) {
   const send = async (access) => {
-    const headers = { Accept: "application/json" };
+    // the UI is in English, so the server answers (niches, errors) in English too
+    const headers = { Accept: "application/json", "Accept-Language": "en" };
     if (body !== undefined) headers["Content-Type"] = "application/json";
     if (auth && access) headers.Authorization = `JWT ${access}`;
     return fetch(buildUrl(path, params), {
@@ -110,6 +111,10 @@ export async function request(path, { method = "GET", params, body, signal, auth
     throw new ApiError("No connection to the server.", { offline: true });
   }
 
+  if (response.headers.get("X-SW-Offline") === "1") {
+    // the Service Worker answered for the network: offline and nothing saved
+    throw new ApiError("No connection to the server.", { offline: true });
+  }
   const fromCache = response.headers.get("X-From-SW-Cache") === "1";
   if (response.status === 204) return null;
 

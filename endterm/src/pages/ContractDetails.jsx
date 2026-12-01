@@ -10,7 +10,7 @@ import { PromptDialog } from "../components/ui/PromptDialog.jsx";
 import { FormField } from "../components/ui/FormField.jsx";
 import { StatCard } from "../components/ui/StatCard.jsx";
 import { formatCompact, formatDate, formatMoney, statusLabel } from "../utils/format.js";
-import { validatePositiveNumber, validateUrl } from "../utils/validation.js";
+import { isValidId, NOT_FOUND_ERROR, validatePositiveNumber, validateUrl } from "../utils/validation.js";
 
 function Stepper({ status }) {
   const current = CONTRACT_STEPS.indexOf(status);
@@ -114,11 +114,12 @@ function ReviewForm({ onSubmit, busy, targetName }) {
 
 export default function ContractDetails() {
   const { id } = useParams();
-  const flow = useContractWorkflow(id);
+  const flow = useContractWorkflow(isValidId(id) ? id : null);
   const { contract, posts, analytics, can, actions, busy } = flow;
   const [dialog, setDialog] = useState(null); // {type, post?}
   usePageTitle(contract ? `Contract #${contract.id}` : "Contract");
 
+  if (!isValidId(id)) return <div className="page"><ErrorState error={NOT_FOUND_ERROR} /></div>;
   if (flow.error && !contract) return <div className="page"><ErrorState error={flow.error} /></div>;
   if (!contract) return <PageLoader />;
 

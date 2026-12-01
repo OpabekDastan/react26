@@ -53,3 +53,10 @@ export function fieldErrorsFromApi(error, map = {}) {
   });
   return result;
 }
+
+// ids in the URL are positive integers; anything else is "not found" without a request
+export function isValidId(value) {
+  return /^[1-9]\d{0,9}$/.test(String(value ?? ""));
+}
+
+export const NOT_FOUND_ERROR = { status: 404, message: "This record does not exist or was removed." };

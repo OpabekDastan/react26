@@ -370,3 +370,12 @@ textarea { resize: vertical; }
   .toolbar__search { max-width: none; }
   .role-switch { grid-template-columns: 1fr; }
 }
+
+/* ---------- profile activity ---------- */
+.activity__title { margin-top: 1.25rem; }
+.activity { list-style: none; padding: 0; margin: 0; }
+.activity__row { display: grid; grid-template-columns: 1fr auto; gap: .15rem 1rem; padding: .6rem 0; border-bottom: 1px solid var(--border); }
+.activity__row:last-child { border-bottom: 0; }
+.activity__row > a { font-weight: 600; }
+.activity__end { grid-row: span 2; display: flex; flex-direction: column; align-items: flex-end; gap: .25rem; }
+.num { font-variant-numeric: tabular-nums; font-weight: 600; }

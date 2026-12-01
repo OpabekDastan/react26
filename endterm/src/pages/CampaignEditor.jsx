@@ -8,6 +8,7 @@ import { invalidate } from "../services/queryCache.js";
 import { CampaignForm, fromCampaign } from "../components/campaigns/CampaignForm.jsx";
 import { PageLoader } from "../components/ui/Loader.jsx";
 import { ErrorState } from "../components/ui/ErrorState.jsx";
+import { isValidId, NOT_FOUND_ERROR } from "../utils/validation.js";
 
 // /my-campaigns/new and /my-campaigns/:id/edit
 export default function CampaignEditor() {
@@ -18,7 +19,7 @@ export default function CampaignEditor() {
   usePageTitle(isNew ? "New campaign" : "Edit campaign");
 
   const { data: campaign, error, refetch } = useFetch(
-    isNew ? null : `campaign:${id}:user`,
+    isNew || !isValidId(id) ? null : `campaign:${id}:user`,
     useCallback((signal) => fetchCampaign(id, signal), [id]),
   );
 
@@ -29,6 +30,7 @@ export default function CampaignEditor() {
     navigate(`/campaigns/${saved.id}`);
   };
 
+  if (!isNew && !isValidId(id)) return <div className="page"><ErrorState error={NOT_FOUND_ERROR} /></div>;
   if (!isNew && error) return <div className="page"><ErrorState error={error} onRetry={refetch} /></div>;
   if (!isNew && !campaign) return <PageLoader />;
   if (campaign && !campaign.is_owner) {
