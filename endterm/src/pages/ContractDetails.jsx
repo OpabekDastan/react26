@@ -162,11 +162,11 @@ export default function ContractDetails() {
       )}
 
       <div className="grid grid--stats">
-        <StatCard label="Total" value={formatMoney(contract.total_amount)} icon="💰" />
-        <StatCard label="Deadline" value={formatDate(contract.deadline)} icon="📅" />
-        <StatCard label="Posts approved" value={`${contract.posts_approved} / ${contract.posts_submitted}`} icon="✅" />
-        <StatCard label="Views" value={formatCompact(analytics?.views || 0)} hint={analytics?.engagement_rate != null ? `${analytics.engagement_rate}% engagement` : "no posts yet"} icon="👀" />
-        <StatCard label="Cost per 1000 views" value={analytics?.cost_per_1000_views ? formatMoney(analytics.cost_per_1000_views) : "—"} icon="📈" />
+        <StatCard label="Total" value={formatMoney(contract.total_amount)} />
+        <StatCard label="Deadline" value={formatDate(contract.deadline)} />
+        <StatCard label="Posts approved" value={`${contract.posts_approved} / ${contract.posts_submitted}`} />
+        <StatCard label="Views" value={formatCompact(analytics?.views || 0)} hint={analytics?.engagement_rate != null ? `${analytics.engagement_rate}% engagement` : "no posts yet"} />
+        <StatCard label="Cost per 1000 views" value={analytics?.cost_per_1000_views ? formatMoney(analytics.cost_per_1000_views) : "—"} />
       </div>
 
       <section className="card">
@@ -203,7 +203,7 @@ export default function ContractDetails() {
               <div className="row__main">
                 <div className="row__tags"><StatusBadge status={post.status} /><span className="muted small">{formatDate(post.published_at)}</span></div>
                 <a href={post.post_url} target="_blank" rel="noreferrer" className="row__title">{post.post_url.replace(/^https?:\/\//, "")}</a>
-                <p className="muted small">👀 {formatCompact(post.views)} · ❤ {formatCompact(post.likes)} · 💬 {formatCompact(post.comments)}</p>
+                <p className="muted small mono">{formatCompact(post.views)} views · {formatCompact(post.likes)} likes · {formatCompact(post.comments)} comments</p>
                 {post.business_comment && <p className="row__message">Brand: “{post.business_comment}”</p>}
               </div>
               {can.reviewPosts && post.status !== "approved" && (
@@ -219,7 +219,7 @@ export default function ContractDetails() {
       </section>
 
       {can.review && <ReviewForm onSubmit={actions.review} busy={!!busy} targetName={other} />}
-      {contract.status === "completed" && contract.my_review_id && <p className="notice">✓ You left a review for this contract.</p>}
+      {contract.status === "completed" && contract.my_review_id && <p className="notice">You left a review for this contract.</p>}
 
       <PromptDialog open={dialog?.type === "cancel"} title="Cancel the contract?" tone="danger" confirmLabel="Cancel contract" withComment commentRequired commentLabel="Reason" busy={!!busy} onClose={close} onConfirm={(reason) => actions.cancel(reason).then(close)} />
       <PromptDialog open={dialog?.type === "approve"} title="Approve this post?" confirmLabel="Approve" withComment commentLabel="Comment (optional)" busy={!!busy} onClose={close} onConfirm={(comment) => actions.approvePost(dialog.post.id, comment).then(close)} />

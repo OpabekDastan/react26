@@ -27,7 +27,7 @@ function SavedRow({ item, campaign, onNote, onRemove }) {
             <button type="button" className="btn btn--ghost btn--sm" onClick={() => { setNote(item.note || ""); setEditing(false); }}>Cancel</button>
           </form>
         ) : (
-          item.note && <p className="row__message">📝 {item.note}</p>
+          item.note && <p className="row__message">“{item.note}”</p>
         )}
       </div>
       <div className="row__actions">
@@ -63,7 +63,7 @@ export default function Saved() {
       ) : isAuthenticated && !server.data ? (
         <Spinner />
       ) : rows.length === 0 ? (
-        <EmptyState icon="♡" title="Nothing saved yet" text="Tap the heart on a campaign to keep it here.">
+        <EmptyState title="Nothing saved yet" text="Tap the heart on a campaign to keep it here.">
           <Link to="/campaigns" className="btn btn--primary">Browse campaigns</Link>
         </EmptyState>
       ) : (

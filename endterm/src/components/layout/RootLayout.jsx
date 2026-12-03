@@ -47,7 +47,13 @@ export default function RootLayout() {
       </main>
       <footer className="footer">
         <div className="container footer__inner">
-          <span>© {new Date().getFullYear()} CollabHub · KBTU React end-term</span>
+          <div className="footer__brand">
+            <Link to="/" className="logo">
+              <span className="logo__mark" aria-hidden="true" />
+              <span>CollabHub</span>
+            </Link>
+            <span className="mono small">© {new Date().getFullYear()} · Brands × bloggers, on contract</span>
+          </div>
           <nav aria-label="Footer">
             <Link to="/about">About</Link>
             <Link to="/campaigns">Campaigns</Link>

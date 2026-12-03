@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router";
+import { Link, NavLink, useLocation, useNavigate } from "react-router";
 import { useAuth } from "../hooks/useAuth.js";
 import { usePageTitle } from "../hooks/usePageTitle.js";
 import { FormField } from "../components/ui/FormField.jsx";
@@ -45,6 +45,10 @@ export default function Login() {
   return (
     <div className="page auth-page">
       <form className="card auth-card" onSubmit={submit} noValidate>
+        <nav className="auth-switch" aria-label="Account">
+          <NavLink to="/login">Sign in</NavLink>
+          <NavLink to="/signup">Create account</NavLink>
+        </nav>
         <h1>Welcome back</h1>
         <p className="muted">Log in to apply, manage campaigns and contracts.</p>
         <InlineError message={error} />

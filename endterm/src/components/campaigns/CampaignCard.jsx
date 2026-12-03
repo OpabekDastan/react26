@@ -6,32 +6,37 @@ import { SaveButton } from "./SaveButton.jsx";
 import { StatusBadge } from "../ui/StatusBadge.jsx";
 
 function CampaignCardBase({ campaign, showStatus = false, footer }) {
+  const apps = campaign.applications_count ?? 0;
   return (
     <article className="card campaign-card">
       <Link to={`/campaigns/${campaign.id}`} className="campaign-card__link">
-        <div className="campaign-card__top">
-          <PlatformTag platform={campaign.platform} />
-          {showStatus ? <StatusBadge status={campaign.status} /> : <SaveButton campaign={campaign} />}
-        </div>
-        <h3 className="campaign-card__title">{campaign.title}</h3>
-        <p className="campaign-card__company">
-          {campaign.company_name}
-          {campaign.niche && <span className="dot-sep">{campaign.niche.name}</span>}
-        </p>
-        <p className="campaign-card__desc">{campaign.description}</p>
-        <div className="campaign-card__meta">
+        <header className="campaign-card__top">
+          <div>
+            <h3 className="campaign-card__title">{campaign.title}</h3>
+            <p className="campaign-card__company">
+              {campaign.company_name}
+              {campaign.niche && <span className="dot-sep">{campaign.niche.name}</span>}
+            </p>
+          </div>
           <span className="campaign-card__budget">{formatMoney(campaign.budget)}</span>
-          <span className="muted">{daysLeftLabel(campaign.days_left)}</span>
+        </header>
+
+        <div className="campaign-card__tags">
+          <PlatformTag platform={campaign.platform} />
+          {showStatus && <StatusBadge status={campaign.status} />}
         </div>
-        <div className="campaign-card__foot">
-          <span className="muted small">
-            {campaign.applications_count ?? 0} application
-            {campaign.applications_count === 1 ? "" : "s"}
+
+        <p className="campaign-card__desc">{campaign.description || "No description yet."}</p>
+
+        <footer className="campaign-card__foot">
+          <span className="campaign-card__facts">
+            {daysLeftLabel(campaign.days_left)} · {apps} app{apps === 1 ? "" : "s"}
           </span>
-          <span className="link-arrow" aria-hidden="true">
-            View →
+          <span className="campaign-card__actions">
+            {!showStatus && <SaveButton campaign={campaign} />}
+            <span className="campaign-card__cta">View brief</span>
           </span>
-        </div>
+        </footer>
       </Link>
       {footer}
     </article>

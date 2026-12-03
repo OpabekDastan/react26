@@ -43,7 +43,7 @@ export default function CampaignsList() {
       ) : !data ? (
         <CardSkeletons count={filters.pageSize > 6 ? 6 : filters.pageSize} />
       ) : results.length === 0 ? (
-        <EmptyState icon="🔍" title="No campaigns match" text="Try another search or remove some filters.">
+        <EmptyState title="No campaigns match" text="Try another search or remove some filters.">
           <button type="button" className="btn btn--primary" onClick={state.reset}>
             Clear filters
           </button>

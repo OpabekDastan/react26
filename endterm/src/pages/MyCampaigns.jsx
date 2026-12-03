@@ -39,7 +39,7 @@ export default function MyCampaigns() {
       ) : !data ? (
         <CardSkeletons />
       ) : data.results.length === 0 ? (
-        <EmptyState icon="📣" title="No campaigns yet" text="Create a campaign and bloggers will start applying.">
+        <EmptyState title="No campaigns yet" text="Create a campaign and bloggers will start applying.">
           <Link to="/my-campaigns/new" className="btn btn--primary">
             Create a campaign
           </Link>

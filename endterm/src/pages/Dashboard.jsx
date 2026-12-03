@@ -53,30 +53,30 @@ export default function Dashboard() {
     <div className="page">
       <header className="page__head">
         <div>
-          <h1>Hi, {user?.full_name?.split(" ")[0] || "there"} 👋</h1>
+          <h1>Hi, {user?.full_name?.split(" ")[0] || "there"}</h1>
           <p className="muted">{isBusiness ? "Your campaigns and the market at a glance." : "Your applications, deals and earnings."}</p>
         </div>
-        <button type="button" className="btn btn--ghost btn--sm" onClick={refetch}>↻ Refresh</button>
+        <button type="button" className="btn btn--ghost btn--sm" onClick={refetch}>Refresh</button>
       </header>
       <CachedNotice show={fromCache} />
 
       {isBusiness ? (
         <div className="grid grid--stats">
-          <StatCard label="Active campaigns" value={p.campaigns_active} hint={`${p.campaigns_total} in total`} to="/my-campaigns?status=active" icon="📣" />
-          <StatCard label="Waiting applications" value={p.applications_pending} hint={`${p.applications_total} received`} tone="warn" to="/applications?status=sent" icon="📨" />
-          <StatCard label="Running contracts" value={p.contracts_active} to="/contracts?status=in_progress" icon="📝" />
-          <StatCard label="Spent" value={formatMoney(p.spent)} hint={`of ${formatMoney(p.budget_total)} budgets`} icon="💸" />
-          <StatCard label="Views of posts" value={formatCompact(p.views_total)} hint={derived.engagement != null ? `${derived.engagement}% like rate` : ""} icon="👀" />
-          <StatCard label="Answered" value={derived.responseRate != null ? `${derived.responseRate}%` : "—"} hint="of applications" icon="⚡" />
+          <StatCard label="Active campaigns" value={p.campaigns_active} hint={`${p.campaigns_total} in total`} to="/my-campaigns?status=active" />
+          <StatCard label="Waiting applications" value={p.applications_pending} hint={`${p.applications_total} received`} tone="warn" to="/applications?status=sent" />
+          <StatCard label="Running contracts" value={p.contracts_active} to="/contracts?status=in_progress" />
+          <StatCard label="Spent" value={formatMoney(p.spent)} hint={`of ${formatMoney(p.budget_total)} budgets`} />
+          <StatCard label="Views of posts" value={formatCompact(p.views_total)} hint={derived.engagement != null ? `${derived.engagement}% like rate` : ""} />
+          <StatCard label="Answered" value={derived.responseRate != null ? `${derived.responseRate}%` : "—"} hint="of applications" />
         </div>
       ) : (
         <div className="grid grid--stats">
-          <StatCard label="Applications" value={p.applications_total} hint={`${p.applications_pending} waiting`} to="/applications" icon="📨" />
-          <StatCard label="Acceptance rate" value={p.acceptance_rate != null ? `${p.acceptance_rate}%` : "—"} tone="success" to="/applications?status=accepted" icon="🤝" />
-          <StatCard label="Active contracts" value={p.contracts_active} hint={`${formatMoney(p.expected)} expected`} to="/contracts?status=in_progress" icon="📝" />
-          <StatCard label="Earned" value={formatMoney(p.earned)} to="/contracts?status=completed" icon="💰" />
-          <StatCard label="Views of my posts" value={formatCompact(p.views_total)} hint={`${p.posts_total} posts`} icon="👀" />
-          <StatCard label="Rating" value={p.avg_rating ? `${Number(p.avg_rating).toFixed(1)} ★` : "—"} icon="⭐" />
+          <StatCard label="Applications" value={p.applications_total} hint={`${p.applications_pending} waiting`} to="/applications" />
+          <StatCard label="Acceptance rate" value={p.acceptance_rate != null ? `${p.acceptance_rate}%` : "—"} tone="success" to="/applications?status=accepted" />
+          <StatCard label="Active contracts" value={p.contracts_active} hint={`${formatMoney(p.expected)} expected`} to="/contracts?status=in_progress" />
+          <StatCard label="Earned" value={formatMoney(p.earned)} to="/contracts?status=completed" />
+          <StatCard label="Views of my posts" value={formatCompact(p.views_total)} hint={`${p.posts_total} posts`} />
+          <StatCard label="Rating" value={p.avg_rating ? `${Number(p.avg_rating).toFixed(1)} ★` : "—"} />
         </div>
       )}
 

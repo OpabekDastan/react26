@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, NavLink, useNavigate } from "react-router";
 import { useAuth } from "../hooks/useAuth.js";
 import { usePageTitle } from "../hooks/usePageTitle.js";
 import { FormField } from "../components/ui/FormField.jsx";
@@ -135,6 +135,10 @@ export default function Signup() {
   return (
     <div className="page auth-page">
       <form className="card auth-card" onSubmit={submit} noValidate>
+        <nav className="auth-switch" aria-label="Account">
+          <NavLink to="/login">Sign in</NavLink>
+          <NavLink to="/signup">Create account</NavLink>
+        </nav>
         <h1>Create an account</h1>
         <InlineError message={error} />
         <fieldset className="role-switch">

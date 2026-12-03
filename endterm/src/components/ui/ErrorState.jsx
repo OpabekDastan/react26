@@ -15,7 +15,7 @@ export function ErrorState({ error, onRetry, title }) {
   return (
     <div className={`state state--error${offline ? " state--offline" : ""}`} role="alert">
       <div className="state__icon" aria-hidden="true">
-        {offline ? "📡" : notFound ? "🔎" : forbidden ? "🔒" : "⚠️"}
+        {offline ? "offline" : notFound ? "404 · not found" : forbidden ? "403 · no access" : "error"}
       </div>
       <h2 className="state__title">{heading}</h2>
       <p className="state__text">

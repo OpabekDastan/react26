@@ -1,8 +1,8 @@
-export function EmptyState({ icon = "🗂️", title, text, children }) {
+export function EmptyState({ title, text, children }) {
   return (
     <div className="state state--empty">
       <div className="state__icon" aria-hidden="true">
-        {icon}
+        0 results
       </div>
       <h2 className="state__title">{title}</h2>
       {text && <p className="state__text">{text}</p>}

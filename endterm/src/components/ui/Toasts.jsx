@@ -11,7 +11,7 @@ function Toast({ toast }) {
 
   return (
     <div className={`toast toast--${toast.type}`} role={toast.type === "error" ? "alert" : "status"}>
-      <span aria-hidden="true">{toast.type === "error" ? "⚠️" : toast.type === "info" ? "ℹ️" : "✓"}</span>
+      <span aria-hidden="true" />
       <p>{toast.message}</p>
       <button type="button" className="icon-btn" onClick={() => dispatch(hideToast(toast.id))} aria-label="Dismiss">
         ✕

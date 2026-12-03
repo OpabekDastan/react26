@@ -57,7 +57,7 @@ export default function Contracts() {
       ) : !data ? (
         <Spinner />
       ) : data.results.length === 0 ? (
-        <EmptyState icon="📝" title="No contracts" text="A contract appears when a business accepts an application." />
+        <EmptyState title="No contracts" text="A contract appears when a business accepts an application." />
       ) : (
         <>
           <ul className={`rows${loading ? " is-stale" : ""}`}>

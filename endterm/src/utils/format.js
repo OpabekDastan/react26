@@ -4,7 +4,7 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "sh
 
 export function formatMoney(value) {
   const number = Number(value);
-  return Number.isFinite(number) ? `${money.format(number)} ₸` : "—";
+  return Number.isFinite(number) ? `₸${money.format(number)}` : "—";
 }
 
 export function formatCompact(value) {

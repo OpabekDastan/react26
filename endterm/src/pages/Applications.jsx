@@ -123,7 +123,7 @@ export default function Applications() {
       ) : list.loading && !list.items.length ? (
         <Spinner />
       ) : list.items.length === 0 ? (
-        <EmptyState icon="📭" title="No applications here" text={isBusiness ? "When bloggers apply, they appear here." : "Find a campaign and apply."}>
+        <EmptyState title="No applications here" text={isBusiness ? "When bloggers apply, they appear here." : "Find a campaign and apply."}>
           {!isBusiness && (
             <Link to="/campaigns" className="btn btn--primary">
               Browse campaigns

@@ -9,10 +9,8 @@ import { fetchIncomingCount } from "../../services/collaborationsService.js";
 function Logo() {
   return (
     <Link to="/" className="logo" aria-label="CollabHub home">
-      <img src="/icons/icon-192.png" alt="" width="32" height="32" />
-      <span>
-        Collab<b>Hub</b>
-      </span>
+      <span className="logo__mark" aria-hidden="true" />
+      <span>CollabHub</span>
     </Link>
   );
 }

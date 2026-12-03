@@ -8,7 +8,7 @@ export default function Offline() {
   return (
     <div className="page">
       <div className="state">
-        <div className="state__icon state__icon--big" aria-hidden="true">📡</div>
+        <div className="state__icon state__icon--big" aria-hidden="true">offline</div>
         <h1 className="state__title">{online ? "You are back online" : "No internet connection"}</h1>
         <p className="state__text">Pages you opened before still work from the device cache. New data loads when the connection is back.</p>
         <div className="state__actions">

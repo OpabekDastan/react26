@@ -143,12 +143,12 @@ function OwnerPanel({ campaign }) {
       </div>
 
       <div className="grid grid--stats">
-        <StatCard label="Applications" value={s?.total ?? "…"} hint={s ? `${s.sent} waiting for you` : ""} to={`/applications?q=${encodeURIComponent(campaign.title)}`} icon="📨" />
-        <StatCard label="Accepted" value={s?.accepted ?? "…"} tone="success" icon="🤝" />
-        <StatCard label="Avg. offered price" value={s?.avg_offered_price ? formatMoney(s.avg_offered_price) : "—"} icon="💰" />
-        <StatCard label="Spent" value={a ? formatMoney(a.spent) : "…"} hint={a?.cost_per_1000_views ? `CPM ${formatMoney(a.cost_per_1000_views)}` : "no views yet"} icon="📊" />
-        <StatCard label="Views" value={a ? formatCompact(a.views) : "…"} hint={a?.engagement_rate != null ? `${a.engagement_rate}% engagement` : ""} icon="👀" />
-        <StatCard label="Posts approved" value={a ? `${a.approved} / ${a.posts}` : "…"} icon="✅" />
+        <StatCard label="Applications" value={s?.total ?? "…"} hint={s ? `${s.sent} waiting for you` : ""} to={`/applications?q=${encodeURIComponent(campaign.title)}`} />
+        <StatCard label="Accepted" value={s?.accepted ?? "…"} tone="success" />
+        <StatCard label="Avg. offered price" value={s?.avg_offered_price ? formatMoney(s.avg_offered_price) : "—"} />
+        <StatCard label="Spent" value={a ? formatMoney(a.spent) : "…"} hint={a?.cost_per_1000_views ? `CPM ${formatMoney(a.cost_per_1000_views)}` : "no views yet"} />
+        <StatCard label="Views" value={a ? formatCompact(a.views) : "…"} hint={a?.engagement_rate != null ? `${a.engagement_rate}% engagement` : ""} />
+        <StatCard label="Posts approved" value={a ? `${a.approved} / ${a.posts}` : "…"} />
       </div>
 
       {recommended.data?.length > 0 && (
@@ -283,7 +283,7 @@ export default function CampaignDetails() {
               {(campaign.company_name || "?").slice(0, 1)}
             </span>
             <h2>{campaign.company_name}</h2>
-            {business.city && <p className="muted">📍 {business.city}</p>}
+            {business.city && <p className="muted mono small">{business.city}</p>}
             {business.description && <p className="small">{business.description}</p>}
             {business.website && (
               <a href={business.website} target="_blank" rel="noreferrer" className="small">
