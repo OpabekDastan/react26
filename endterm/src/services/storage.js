@@ -5,6 +5,7 @@ const KEYS = {
   tokens: "collabhub.tokens",
   guestSaved: "collabhub.guest.saved",
   guestPrefs: "collabhub.guest.prefs",
+  theme: "collabhub.theme", // also read by the boot script in index.html
 };
 
 function read(key, fallback) {
@@ -46,4 +47,10 @@ export const guestSavedStorage = {
 export const guestPrefsStorage = {
   get: () => read(KEYS.guestPrefs, { pageSize: 12 }),
   set: (prefs) => write(KEYS.guestPrefs, prefs),
+};
+
+// ---------- color theme: "system" | "light" | "dark" ----------
+export const themeStorage = {
+  get: () => read(KEYS.theme, "system"),
+  set: (theme) => write(KEYS.theme, theme === "system" ? null : theme),
 };

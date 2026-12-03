@@ -12,6 +12,13 @@
     <link rel="icon" type="image/png" href="/icons/icon-192.png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
+    <script>
+      // apply the saved theme before the first paint, so a dark page never flashes white
+      try {
+        var theme = JSON.parse(localStorage.getItem("collabhub.theme"));
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    </script>
     <title>CollabHub — brands meet bloggers</title>
   </head>
   <body>

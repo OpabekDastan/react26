@@ -48,8 +48,37 @@
   line-height: 1.55;
 }
 
+/* dark tokens: chosen in the nav bar (data-theme on <html>) or taken from the system */
+:root[data-theme="dark"] {
+  --paper: #131413;
+  --card: #1b1c1b;
+  --inset: #171817;
+  --tint: #242524;
+  --tint-2: #2c2d2c;
+  --ink: #ecece9;
+  --ink-2: #c4c5c2;
+  --muted: #979895;
+  --line: #2f302f;
+  --line-strong: #3d3e3c;
+  --primary: #ff8a7f;
+  --primary-2: #ffb4ab;
+  --primary-soft: #3a1714;
+  --secondary: #5fd6ca;
+  --secondary-soft: #0f302d;
+  --secondary-ink: #8ff0e5;
+  --tertiary: #9ecaff;
+  --tertiary-soft: #142538;
+  --warn: #f0c46a;
+  --warn-soft: #33290f;
+  --danger: #ffb4ab;
+  --danger-soft: #3d1716;
+  --on-primary: #2a0503;
+  --lift: 0 4px 16px rgb(0 0 0 / 30%);
+  color-scheme: dark;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --paper: #131413;
     --card: #1b1c1b;
     --inset: #171817;
@@ -504,3 +533,8 @@ textarea { resize: vertical; }
   .band { padding-block: 2.5rem; }
 }
 .campaign-card__actions { display: flex; align-items: center; gap: .5rem; }
+
+/* ---------- theme switch (nav bar) ---------- */
+.theme-toggle { display: inline-flex; align-items: center; gap: .4rem; }
+.theme-toggle svg { flex: none; }
+@media (min-width: 1041px) { .theme-toggle__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
