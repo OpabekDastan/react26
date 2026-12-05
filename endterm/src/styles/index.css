@@ -340,9 +340,6 @@ textarea { resize: vertical; }
 .auth-switch a { text-align: center; padding: .5rem; border-radius: 6px; font-weight: 600; font-size: .88rem; color: var(--ink-2); }
 .auth-switch a:hover { text-decoration: none; color: var(--ink); }
 .auth-switch a[aria-current="page"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgb(0 0 0 / 6%); }
-.demo-box { border-top: 1px solid var(--line); padding-top: 1rem; }
-.demo-box p { font-family: var(--font-mono); font-size: .76rem; }
-.demo-box__buttons { display: flex; gap: .5rem; flex-wrap: wrap; }
 .role-switch { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
 .role-switch legend { font-weight: 600; margin-bottom: .45rem; font-size: .84rem; }
 .role-option { border: 1px solid var(--line); border-radius: var(--r-md); padding: .85rem; cursor: pointer; display: flex; flex-direction: column; gap: .15rem; font-size: .84rem; transition: border-color .15s ease-out, background .15s ease-out; }

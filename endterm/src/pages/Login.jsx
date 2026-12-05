@@ -6,11 +6,6 @@ import { FormField } from "../components/ui/FormField.jsx";
 import { InlineError } from "../components/ui/ErrorState.jsx";
 import { validateEmail, validateRequired } from "../utils/validation.js";
 
-const DEMO = [
-  { label: "Business demo", email: "business@collabhub.kz" },
-  { label: "Blogger demo", email: "blogger@collabhub.kz" },
-];
-
 export default function Login() {
   usePageTitle("Log in");
   const { login, loading, error, clearError } = useAuth();
@@ -60,21 +55,6 @@ export default function Login() {
         <p className="muted small center">
           No account? <Link to="/signup">Sign up</Link>
         </p>
-        <div className="demo-box">
-          <p className="small muted">Demo accounts (password Demo1234!):</p>
-          <div className="demo-box__buttons">
-            {DEMO.map((demo) => (
-              <button
-                key={demo.email}
-                type="button"
-                className="btn btn--ghost btn--sm"
-                onClick={() => setValues({ email: demo.email, password: "Demo1234!" })}
-              >
-                {demo.label}
-              </button>
-            ))}
-          </div>
-        </div>
       </form>
     </div>
   );

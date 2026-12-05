@@ -68,7 +68,7 @@ const initialState = {
   status: "idle", // idle | loading
   error: null,
   pendingEmail: null, // registration done, waiting for the code
-  devCode: null, // demo backend returns the code instead of sending an email
+  devCode: null, // the backend returns the code when no mail server is set up
 };
 
 const authSlice = createSlice({

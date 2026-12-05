@@ -68,7 +68,7 @@ function VerifyStep({ email, devCode }) {
       </p>
       {hint && (
         <p className="notice small">
-          Demo mode: the server returned the code <strong>{hint}</strong> (there is no mail server).
+          Your confirmation code: <strong>{hint}</strong>
         </p>
       )}
       <InlineError message={error} />

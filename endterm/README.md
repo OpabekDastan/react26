@@ -44,9 +44,6 @@ Service Worker (PWA). No UI kit.
 3. Production build and PWA check: `npm run build && npm run preview` (the Service Worker is
    registered only in the production build).
 
-Demo accounts (password `Demo1234!`): `business@collabhub.kz` and `blogger@collabhub.kz`.
-The login page has buttons that fill them in.
-
 ### Environment variables
 
 | Name | Meaning |
@@ -99,7 +96,7 @@ only through `src/services/storage.js`; no component touches `localStorage`.
   `invalidate()` reloads lists after changes.
 
 **Auth.**
-- JWT login, sign-up and email confirmation code. In demo mode the server returns the code
+- JWT login, sign-up and email confirmation code. Without a mail server the backend returns the code
   because there is no mail server.
 - Sign-up checks the email format, password confirmation and password rules (8+ characters, a
   number, a special character), and shows the rules live.
