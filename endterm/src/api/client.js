@@ -26,7 +26,15 @@ export function onSessionExpired(listener) {
 // DRF errors: {"detail": "..."} or {"field": ["..."]} or {"non_field_errors": ["..."]}
 function messageFrom(data, status) {
   if (!data) return `Request failed (${status})`;
-  if (typeof data === "string") return data;
+  if (typeof data === "string") {
+    // an HTML error page (Django 500, proxy 502…) is not a message for people
+    if (status >= 500 || /^\s*</.test(data)) {
+      return status >= 500
+        ? "The server had a problem. Please try again in a minute."
+        : `Request failed (${status})`;
+    }
+    return data;
+  }
   if (data.detail) return String(data.detail);
   if (data.non_field_errors) return data.non_field_errors.join(" ");
   const first = Object.entries(data)[0];
