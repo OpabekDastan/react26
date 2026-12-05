@@ -55,6 +55,9 @@ export default function Login() {
         <p className="muted small center">
           No account? <Link to="/signup">Sign up</Link>
         </p>
+        <p className="muted small center">
+          Signed up but did not confirm the email? <Link to="/signup?confirm=1">Confirm it</Link>
+        </p>
       </form>
     </div>
   );

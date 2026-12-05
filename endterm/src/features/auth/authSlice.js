@@ -81,8 +81,14 @@ const authSlice = createSlice({
     clearAuthError(state) {
       state.error = null;
     },
+    // open the code step for an account that is not confirmed yet (or close it with null)
     setPendingEmail(state, action) {
-      state.pendingEmail = action.payload;
+      const payload = action.payload;
+      const { email = null, devCode = null } =
+        payload && typeof payload === "object" ? payload : { email: payload };
+      state.pendingEmail = email;
+      state.devCode = devCode;
+      state.error = null;
     },
   },
   extraReducers: (builder) => {

@@ -5,6 +5,7 @@ import {
   loginUser,
   logoutUser,
   registerUser,
+  setPendingEmail,
   updateFullName,
   selectAuth,
   verifyUser,
@@ -32,5 +33,10 @@ export function useAuth() {
     logout: useCallback(() => dispatch(logoutUser()), [dispatch]),
     clearError: useCallback(() => dispatch(clearAuthError()), [dispatch]),
     updateName: useCallback((name) => dispatch(updateFullName(name)).unwrap(), [dispatch]),
+    // show the code step for an email that waits for confirmation (null closes it)
+    startConfirm: useCallback(
+      (email, devCode = null) => dispatch(setPendingEmail(email ? { email, devCode } : null)),
+      [dispatch],
+    ),
   };
 }

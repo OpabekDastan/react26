@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, NavLink, useNavigate } from "react-router";
+import { Link, NavLink, useNavigate, useSearchParams } from "react-router";
 import { useAuth } from "../hooks/useAuth.js";
 import { usePageTitle } from "../hooks/usePageTitle.js";
 import { FormField } from "../components/ui/FormField.jsx";
@@ -28,7 +28,7 @@ function validate(values) {
 }
 
 function VerifyStep({ email, devCode }) {
-  const { verify, loading, error, clearError } = useAuth();
+  const { verify, loading, error, clearError, startConfirm } = useAuth();
   const toast = useToast();
   const navigate = useNavigate();
   const [code, setCode] = useState("");
@@ -91,6 +91,51 @@ function VerifyStep({ email, devCode }) {
       <button type="button" className="btn btn--link" onClick={resend}>
         Send the code again
       </button>
+      <button type="button" className="btn btn--link" onClick={() => startConfirm(null)}>
+        Use another email
+      </button>
+    </form>
+  );
+}
+
+// the account exists but the code step was closed (page reload, a failed request…)
+function ConfirmExisting({ initialEmail }) {
+  const { startConfirm } = useAuth();
+  const [email, setEmail] = useState(initialEmail);
+  const [emailError, setEmailError] = useState("");
+  const [sending, setSending] = useState(false);
+
+  const submit = async (event) => {
+    event.preventDefault();
+    const problem = validateEmail(email);
+    setEmailError(problem || "");
+    if (problem) return;
+    setSending(true);
+    try {
+      const clean = email.trim().toLowerCase();
+      const data = await resendCode(clean);
+      startConfirm(clean, data?.dev_code || null);
+    } catch (sendError) {
+      setEmailError(sendError.message);
+    } finally {
+      setSending(false);
+    }
+  };
+
+  return (
+    <form className="card auth-card" onSubmit={submit} noValidate>
+      <h1>Confirm your email</h1>
+      <p className="muted">
+        A new account stays inactive until its email is confirmed. Enter the email you signed up with
+        and we will send a new code.
+      </p>
+      <FormField label="Email" type="email" autoComplete="email" required value={email} onChange={(event) => { setEmail(event.target.value); setEmailError(""); }} error={emailError} />
+      <button type="submit" className="btn btn--primary btn--block" disabled={sending}>
+        {sending ? "Sending…" : "Send the code"}
+      </button>
+      <p className="muted small center">
+        <Link to="/signup">Create a new account</Link> · <Link to="/login">Log in</Link>
+      </p>
     </form>
   );
 }
@@ -98,23 +143,33 @@ function VerifyStep({ email, devCode }) {
 export default function Signup() {
   usePageTitle("Sign up");
   const { register, loading, error, clearError, pendingEmail, devCode } = useAuth();
+  const [searchParams] = useSearchParams();
   const [values, setValues] = useState({ fullName: "", email: "", role: "blogger", password: "", confirm: "" });
   const [errors, setErrors] = useState({});
+  const [emailTaken, setEmailTaken] = useState(false);
 
   if (pendingEmail) return (
     <div className="page auth-page">
-      <VerifyStep email={pendingEmail} devCode={devCode} />
+      <VerifyStep key={pendingEmail} email={pendingEmail} devCode={devCode} />
+    </div>
+  );
+
+  if (searchParams.get("confirm") !== null) return (
+    <div className="page auth-page">
+      <ConfirmExisting initialEmail={searchParams.get("email") || ""} />
     </div>
   );
 
   const change = (name) => (event) => {
     setValues((current) => ({ ...current, [name]: event.target.value }));
     setErrors((current) => ({ ...current, [name]: "" }));
+    if (name === "email") setEmailTaken(false);
     if (error) clearError();
   };
 
   const submit = async (event) => {
     event.preventDefault();
+    setEmailTaken(false);
     const found = validate(values);
     setErrors(found);
     if (Object.keys(found).length) return;
@@ -127,6 +182,8 @@ export default function Signup() {
       });
     } catch (registerError) {
       setErrors(fieldErrorsFromApi(registerError, { full_name: "fullName" }));
+      // the email is taken: maybe it is this person's account that was never confirmed
+      if (/already exists/i.test(registerError.fields?.email?.join(" ") || "")) setEmailTaken(true);
     }
   };
 
@@ -156,6 +213,12 @@ export default function Signup() {
         </fieldset>
         <FormField label="Full name" autoComplete="name" required value={values.fullName} onChange={change("fullName")} error={errors.fullName} />
         <FormField label="Email" type="email" autoComplete="email" required value={values.email} onChange={change("email")} error={errors.email} />
+        {emailTaken && (
+          <p className="notice small">
+            Is it your account that was never confirmed?{" "}
+            <Link to={`/signup?confirm=1&email=${encodeURIComponent(values.email.trim().toLowerCase())}`}>Confirm this email</Link>
+          </p>
+        )}
         <FormField label="Password" type="password" autoComplete="new-password" required value={values.password} onChange={change("password")} error={errors.password} />
         <ul className="pw-checks" aria-label="Password rules">
           {checks.map((check) => (
